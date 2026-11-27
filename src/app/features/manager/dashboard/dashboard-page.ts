@@ -1,0 +1,62 @@
+import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { RouterLink } from '@angular/router';
+
+import { formatVnd } from '../../../core/format';
+import { IncidentRealtimeService } from '../../../core/incident-realtime.service';
+import { StatusTag } from '../../../shared/status-tag';
+import { DashboardResponse } from './dashboard.models';
+import { DashboardService } from './dashboard.service';
+
+@Component({
+  selector: 'app-dashboard-page',
+  imports: [RouterLink, StatusTag],
+  templateUrl: './dashboard-page.html',
+  styleUrl: './dashboard-page.css',
+})
+export class DashboardPage {
+  private readonly service = inject(DashboardService);
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly realtime = inject(IncidentRealtimeService);
+
+  protected readonly data = signal<DashboardResponse | null>(null);
+  protected readonly loading = signal(true);
+  protected readonly failed = signal(false);
+
+  protected readonly formatVnd = formatVnd;
+
+  protected readonly occupancyPercent = computed(() => {
+    const o = this.data()?.occupancy;
+    return o && o.total > 0 ? Math.round((o.occupied / o.total) * 100) : 0;
+  });
+
+  protected readonly collectionPercent = computed(() => {
+    const c = this.data()?.collection;
+    return c && c.totalAmount > 0 ? Math.round((c.collectedAmount / c.totalAmount) * 100) : 0;
+  });
+
+  constructor() {
+    this.load();
+    this.realtime.events$
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => this.load());
+  }
+
+  protected load(): void {
+    this.loading.set(true);
+    this.failed.set(false);
+    this.service
+      .get()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (d) => {
+          this.data.set(d);
+          this.loading.set(false);
+        },
+        error: () => {
+          this.failed.set(true);
+          this.loading.set(false);
+        },
+      });
+  }
+}
