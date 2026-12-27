@@ -22,7 +22,10 @@
             <span class="muted">Hạn thanh toán {{ formatDate(inv.dueDate) }}</span>
             <span class="muted">Nộp tiền trực tiếp tại Ban quản lý.</span>
           } @else if (inv.paidOn) {
-            <span class="muted">Đã thanh toán ngày {{ formatDate(inv.paidOn) }}. Không còn khoản cần nộp.</span>
+            <span class="muted">Đã thanh toán ngày {{ formatDate(inv.paidOn) }}.</span>
+            @if (!h.recentInvoices.some(isUnpaid)) {
+              <span class="muted">Không còn khoản cần nộp.</span>
+            }
           }
           <a class="link" routerLink="/resident/invoices">Xem tất cả hóa đơn</a>
         } @else {

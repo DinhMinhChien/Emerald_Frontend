@@ -36,7 +36,6 @@ export class PortalService {
               ...response.currentInvoice,
               year: response.currentInvoice.period.year,
               month: response.currentInvoice.period.month,
-              paidOn: null,
             }
           : null,
         openIncidents: response.openIncidents.map((incident) => ({
@@ -49,7 +48,6 @@ export class PortalService {
           ...invoice,
           year: invoice.period.year,
           month: invoice.period.month,
-          paidOn: null,
         })),
       })),
     );
