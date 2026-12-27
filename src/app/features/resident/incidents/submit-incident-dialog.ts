@@ -61,6 +61,11 @@ import { PortalService } from '../portal.service';
       align-items: center;
       justify-content: space-between;
     }
+
+    .files span {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
   `,
 })
 export class SubmitIncidentDialog {

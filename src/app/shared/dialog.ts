@@ -32,6 +32,7 @@ let nextId = 0;
     .dialog {
       width: min(560px, calc(100vw - 32px));
       max-height: calc(100vh - 32px);
+      max-height: calc(100dvh - 32px);
       overflow-y: auto;
       padding: 0;
       font: inherit;
@@ -91,6 +92,10 @@ let nextId = 0;
     @media (max-width: 480px) {
       .dialog__panel {
         padding: 20px 16px;
+      }
+
+      .dialog--wide .dialog__title {
+        font-size: 22px;
       }
     }
   `,

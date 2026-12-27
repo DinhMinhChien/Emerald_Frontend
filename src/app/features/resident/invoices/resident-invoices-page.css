@@ -38,29 +38,31 @@ section.card {
   justify-content: space-between;
 }
 
-.data-table th {
-  padding-top: 12px;
-  padding-bottom: 12px;
-  font-size: 14px;
-}
+@media (min-width: 761px) {
+  .data-table th {
+    padding-top: 12px;
+    padding-bottom: 12px;
+    font-size: 14px;
+  }
 
-.data-table td {
-  padding-top: 14px;
-  padding-bottom: 14px;
-  font-size: 15px;
-}
+  .data-table td {
+    padding-top: 14px;
+    padding-bottom: 14px;
+    font-size: 15px;
+  }
 
-.data-table {
-  width: 100%;
-  table-layout: fixed;
-}
+  .data-table {
+    width: 100%;
+    table-layout: fixed;
+  }
 
-.data-table th,
-.data-table td {
-  width: 20%;
-}
+  .data-table th,
+  .data-table td {
+    width: 20%;
+  }
 
-.data-table th:nth-child(2),
-.data-table td:nth-child(2) {
-  text-align: left;
+  .data-table th:nth-child(2),
+  .data-table td:nth-child(2) {
+    text-align: left;
+  }
 }

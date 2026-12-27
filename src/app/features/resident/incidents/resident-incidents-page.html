@@ -26,7 +26,7 @@
     <div class="card card--table">
       @if (rows.length) {
         <div class="table-wrap">
-          <table class="data-table">
+          <table class="data-table data-table--stack">
             <thead>
               <tr>
                 <th scope="col">Yêu cầu</th>
@@ -40,9 +40,9 @@
               @for (i of rows; track i.id) {
                 <tr [class.highlight]="i.id === sentId()">
                   <td class="title">{{ i.title }}</td>
-                  <td>{{ formatDate(i.createdAt) }}</td>
-                  <td>{{ assignee(i) }}</td>
-                  <td><app-status-tag [status]="i.status" /></td>
+                  <td data-label="Ngày gửi">{{ formatDate(i.createdAt) }}</td>
+                  <td data-label="Người phụ trách">{{ assignee(i) }}</td>
+                  <td data-label="Trạng thái"><app-status-tag [status]="i.status" /></td>
                   <td>
                     <a class="link" [routerLink]="['/resident/incidents', i.id]">Xem chi tiết</a>
                   </td>

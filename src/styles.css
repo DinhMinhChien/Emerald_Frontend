@@ -236,6 +236,8 @@ h2 {
 }
 
 .table-wrap {
+  /* Giữ chữ .sr-only (position: absolute) nằm trong vùng cuộn, không đẩy rộng cả trang */
+  position: relative;
   overflow-x: auto;
 }
 
@@ -304,6 +306,63 @@ h2 {
   background: none;
   border: 0;
   cursor: pointer;
+}
+
+/* Safari trên iPhone tự phóng to trang khi chạm vào ô nhập có chữ nhỏ hơn 16px */
+@media (max-width: 760px), (pointer: coarse) {
+  .field__input {
+    font-size: 16px;
+  }
+}
+
+/* Bảng phía cư dân: màn hình hẹp xếp mỗi dòng thành một khối, tên cột lấy từ data-label */
+@media (max-width: 760px) {
+  .data-table--stack,
+  .data-table--stack tbody {
+    display: block;
+  }
+
+  .data-table--stack thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .data-table--stack tr {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px 10px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .data-table--stack tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .data-table--stack td {
+    display: flex;
+    gap: 16px;
+    justify-content: space-between;
+    padding: 0;
+    font-size: 15px;
+    text-align: right;
+    overflow-wrap: anywhere;
+    border-bottom: 0;
+  }
+
+  .data-table--stack td[data-label]::before {
+    flex-shrink: 0;
+    color: var(--muted);
+    content: attr(data-label);
+  }
+
+  .data-table--stack td:first-child {
+    font-weight: 600;
+    text-align: left;
+  }
 }
 
 :focus-visible {

@@ -29,7 +29,7 @@
     <div class="card card--table">
       @if (rows.length) {
         <div class="table-wrap">
-          <table class="data-table">
+          <table class="data-table data-table--stack">
             <thead>
               <tr>
                 <th scope="col">Kỳ</th>
@@ -43,10 +43,10 @@
               @for (i of rows; track i.id) {
                 <tr>
                   <td>Tháng {{ i.month }}/{{ i.year }}</td>
-                  <td class="num">{{ formatVnd(i.totalAmount) }}</td>
-                  <td>{{ formatDate(i.dueDate) }}</td>
-                  <td><app-status-tag [status]="i.displayStatus" /></td>
-                  <td>{{ i.paidOn ? formatDate(i.paidOn) : '—' }}</td>
+                  <td class="num" data-label="Số tiền">{{ formatVnd(i.totalAmount) }}</td>
+                  <td data-label="Hạn thanh toán">{{ formatDate(i.dueDate) }}</td>
+                  <td data-label="Trạng thái"><app-status-tag [status]="i.displayStatus" /></td>
+                  <td data-label="Ngày thanh toán">{{ i.paidOn ? formatDate(i.paidOn) : '—' }}</td>
                 </tr>
               }
             </tbody>

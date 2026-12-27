@@ -36,7 +36,7 @@
   font-weight: 600;
 }
 
-.highlight td {
+.highlight {
   background: #f3faf6;
 }
 
@@ -51,14 +51,16 @@
   justify-content: space-between;
 }
 
-.data-table th {
-  padding-top: 12px;
-  padding-bottom: 12px;
-  font-size: 14px;
-}
+@media (min-width: 761px) {
+  .data-table th {
+    padding-top: 12px;
+    padding-bottom: 12px;
+    font-size: 14px;
+  }
 
-.data-table td {
-  padding-top: 14px;
-  padding-bottom: 14px;
-  font-size: 15px;
+  .data-table td {
+    padding-top: 14px;
+    padding-bottom: 14px;
+    font-size: 15px;
+  }
 }
