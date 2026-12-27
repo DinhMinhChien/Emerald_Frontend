@@ -15,7 +15,7 @@ export class DashboardService {
         occupancy: { occupied: number; total: number };
         collection: { collectedAmount: number; totalAmount: number } | null;
         overdueApartments: number;
-        incidents: { needHandling: number; newCount: number; inProgress: number };
+        incidents: { needHandling: number; new: number; inProgress: number };
         todo: { pendingInvoices: number; overdueInvoices: number; unacknowledgedIncidents: number };
         latestIncidents: { id: string; title: string; area: string; status: IncidentStatus }[];
         recentInvoices: {
@@ -34,7 +34,7 @@ export class DashboardService {
           overdue: { apartmentCount: data.overdueApartments, amount: null },
           incidents: {
             open: data.incidents.needHandling,
-            newCount: data.incidents.newCount,
+            newCount: data.incidents.new,
             inProgress: data.incidents.inProgress,
           },
           pending: {
