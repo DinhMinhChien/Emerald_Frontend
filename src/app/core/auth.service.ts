@@ -1,5 +1,5 @@
 import { DOCUMENT } from '@angular/common';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { DestroyRef, Injectable, Injector, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import {
@@ -75,6 +75,13 @@ function accessTokenExpiresAt(token: string): number | null {
   return typeof exp === 'number' && Number.isFinite(exp) ? exp * 1000 : null;
 }
 
+/** Backend trả 422 cho cả mật khẩu mới yếu lẫn mật khẩu hiện tại sai, phân biệt bằng mã trong systemMessage. */
+export function isWrongCurrentPassword(err: HttpErrorResponse): boolean {
+  if (err.status === 400 || err.status === 401) return true;
+  const codes: unknown = err.error?.systemMessage;
+  return err.status === 422 && Array.isArray(codes) && codes.includes('WRONG_CURRENT_PASSWORD');
+}
+
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private readonly http = inject(HttpClient);
@@ -93,6 +100,7 @@ export class AuthService {
   readonly role = computed(() => this.session()?.role ?? null);
   readonly fullName = computed(() => this.session()?.fullName ?? '');
   readonly apartmentCode = computed(() => this.session()?.apartmentCode ?? '');
+  readonly mustChangePassword = computed(() => this.session()?.mustChangePassword ?? false);
 
   get accessToken(): string | null {
     return this.session()?.accessToken ?? null;
@@ -188,7 +196,11 @@ export class AuthService {
     return this.http
       .post<void>(`${API}/me/change-password`, { currentPassword, newPassword })
       .pipe(
-        tap(() => this.session.update((s) => (s ? { ...s, mustChangePassword: false } : s))),
+        tap(() => {
+          // Lưu lại cả phiên, nếu không tải lại trang sẽ bị bắt đổi mật khẩu lần nữa.
+          const session = this.session();
+          if (session) this.saveSession({ ...session, mustChangePassword: false }, false);
+        }),
       );
   }
 

@@ -10,7 +10,7 @@ import {
 import { Router } from '@angular/router';
 import { finalize } from 'rxjs';
 
-import { AuthService } from '../../core/auth.service';
+import { AuthService, isWrongCurrentPassword } from '../../core/auth.service';
 import { AuthLayout } from './auth-layout';
 
 /** Mật khẩu mới phải khác mật khẩu được cấp và hai lần nhập phải khớp nhau. */
@@ -92,12 +92,10 @@ export class ChangePasswordPage {
   }
 
   private messageFor(err: HttpErrorResponse): string {
+    if (isWrongCurrentPassword(err)) return 'Mật khẩu được cấp không đúng.';
     switch (err.status) {
       case 0:
         return 'Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.';
-      case 400:
-      case 401:
-        return 'Mật khẩu được cấp không đúng.';
       case 422:
         return 'Mật khẩu mới chưa đạt yêu cầu. Chọn mật khẩu khác.';
       default:

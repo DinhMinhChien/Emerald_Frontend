@@ -9,7 +9,7 @@ import {
 } from '@angular/forms';
 import { finalize } from 'rxjs';
 
-import { AuthService } from '../../../core/auth.service';
+import { AuthService, isWrongCurrentPassword } from '../../../core/auth.service';
 import { Dialog } from '../../../shared/dialog';
 
 /** Mật khẩu mới phải khác mật khẩu hiện tại và hai lần nhập phải khớp nhau. */
@@ -78,7 +78,7 @@ export class ChangePasswordDialog {
         next: () => this.changed.emit(),
         error: (err: HttpErrorResponse) =>
           this.error.set(
-            err.status === 400 || err.status === 401
+            isWrongCurrentPassword(err)
               ? 'Mật khẩu hiện tại không đúng.'
               : err.status === 422
                 ? 'Mật khẩu mới chưa đạt yêu cầu. Chọn mật khẩu khác.'
